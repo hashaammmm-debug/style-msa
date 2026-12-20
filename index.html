@@ -1,0 +1,215 @@
+<!-- test -->
+<p>x</p><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Textile MSA</title>
+<meta name="claude:search" content="A three-step Management Safety Audit filing page for shop-floor executives. The person picks observation type, risk and category on large tap cards, reviews the audit, then opens the official form already filled in to submit. Dark blue header with magenta highlights, works on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#0b1f4b;--mag:#e0115f;--bg:light-dark(#f4f5f8,#070f26);--card:light-dark(#fff,#0f1a38);--ink:light-dark(#0e1525,#eef1f8);--mute:light-dark(#566079,#9aa6c2);--line:light-dark(#dfe3ec,#243156);--soft:light-dark(#eef1f7,#16234a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:28px 16px 84px}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:10px;background:#fff;color:var(--blue);display:grid;place-items:center;font:700 18px "Red Hat Display",sans-serif}
+.brand small{display:block;opacity:.7;font-size:13px}
+.brand b{font:700 17px "Red Hat Display",sans-serif}
+.month{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;font-size:14px}
+header h1{font-size:clamp(32px,6vw,48px);margin-top:28px;font-weight:700}
+header p{margin:10px 0 0;max-width:56ch;opacity:.85}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><div class="mark">ST</div><div><small>Style Textile · Processing</small><b>Safety first, every shift</b></div></div>
+   <div class="month" id="monthChip">This month's MSA</div>
+  </div>
+  <h1>File your Management Safety Audit</h1>
+  <p>One audit a month, about 3 minutes. Fill it here, review it, then press Submit on the Google page that opens already filled in.</p>
+ </div>
+</header>
+
+<style>
+main{padding:0 16px 48px;margin-top:-56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(11,31,75,.12)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.steps span{padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:14px;font-weight:500}
+.steps span.on{background:var(--mag);color:#fff}
+.steps span.done{background:var(--blue);color:#fff}
+fieldset{border:0;padding:0;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+label,.lbl{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.req::after{content:" *";color:var(--mag)}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.f{margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.tile{display:flex;gap:10px;align-items:center;min-height:56px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:start;font-weight:500}
+.tile svg{flex:none;width:24px;height:24px}
+.tile[aria-pressed=true]{border:2px solid var(--mag);background:light-dark(#fff0f5,#2a0f22)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.risk{display:flex;gap:10px;flex-wrap:wrap}
+.risk .tile{flex:1 1 120px;justify-content:center}
+.risk .tile[data-v=High][aria-pressed=true]{border-color:#c62828;background:light-dark(#fdecec,#3a1212)}
+.risk .tile[data-v=Medium][aria-pressed=true]{border-color:#c77700;background:light-dark(#fff4e0,#3a2a0c)}
+.risk .tile[data-v=Low][aria-pressed=true]{border-color:#2e7d32;background:light-dark(#eaf5ea,#12301a)}
+.err{color:#c62828;font-size:14px;margin-top:6px;min-height:1em}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:48px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.go{background:var(--mag);border-color:var(--mag);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hide{display:none}
+.rev{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;font-size:15px}
+.rev dt{color:var(--mute)}.rev dd{margin:0;overflow-wrap:anywhere}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:18px}
+.note ol{margin:6px 0 0;padding-inline-start:20px}
+</style>
+<main>
+ <div class="wrap">
+  <form class="card" id="f" novalidate>
+   <div class="steps" id="steps"><span>1 Auditor</span><span>2 Observation</span><span>3 Action</span><span>4 Review</span></div>
+
+   <fieldset data-step="0">
+    <div class="grid">
+     <div class="f"><label class="req" for="name">Full name</label><input id="name" autocomplete="name"></div>
+     <div class="f"><label class="req" for="emp">Employee ID</label><input id="emp" inputmode="numeric"></div>
+     <div class="f"><label class="req" for="dept">Department</label><select id="dept"><option value="">Choose</option></select></div>
+     <div class="f"><label class="req" for="adate">Audit date</label><input id="adate" type="date"></div>
+    </div>
+    <div class="err" id="e0" aria-live="polite"></div>
+   </fieldset>
+
+   <fieldset data-step="1" class="hide">
+    <div class="f"><label class="req" for="area">Area / machine audited</label><input id="area" placeholder="e.g. Sclavos m/c 3, Stenter 2, chemical store"></div>
+    <div class="f"><span class="lbl req">Observation type</span><div class="tiles" id="types"></div></div>
+    <div class="f"><span class="lbl req">Category (tick all that apply)</span><div class="chips" id="cats"></div></div>
+    <div class="f"><label class="req" for="desc">What did you observe?</label><textarea id="desc" placeholder="Describe the act or condition, who, where, what could happen"></textarea></div>
+    <div class="f"><span class="lbl req">Risk level</span><div class="risk" id="risks"></div></div>
+    <div class="err" id="e1" aria-live="polite"></div>
+   </fieldset>
+
+   <fieldset data-step="2" class="hide">
+    <div class="f"><label for="imm">Immediate action taken / discussion with employee</label><textarea id="imm"></textarea></div>
+    <div class="f"><label for="corr">Corrective action required</label><textarea id="corr"></textarea></div>
+    <div class="grid">
+     <div class="f"><label for="owner">Action owner</label><input id="owner"></div>
+     <div class="f"><label for="tdate">Target date</label><input id="tdate" type="date"></div>
+    </div>
+   </fieldset>
+
+   <fieldset data-step="3" class="hide">
+    <h2 style="font-size:24px;margin-bottom:14px">Check your audit</h2>
+    <dl class="rev" id="rev"></dl>
+    <div class="note"><b>Last step, on the Google page that opens:</b>
+     <ol><li>Sign in with your Google account if asked.</li><li>Add a photo if you have one (optional).</li><li>Scroll down and press <b>Submit</b>. It is not filed until you do.</li></ol>
+    </div>
+   </fieldset>
+
+   <div class="nav">
+    <button type="button" class="btn" id="back">Back</button>
+    <button type="button" class="btn main" id="next">Next</button>
+    <a class="btn go hide" id="go" target="_blank" rel="noopener">Open form and submit
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   </div>
+  </form>
+ </div>
+</main>
+
+<script>
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdcFbsMibS45X-4GzyWOlw-QpbzLx1JPXtxfDAgSQEZSv9qPQ/viewform';
+const E={name:'180792227',emp:'1368873306',dept:'2081434358',adate:'959557967',area:'957072122',cat:'2072782740',type:'373641627',desc:'1048493594',risk:'292434211',imm:'177546833',corr:'1064332250',owner:'483494338',tdate:'1768277829'};
+const DEPTS=['Dyeing','Finishing','Lab','Utilities','Maintenance','Knitting','Stores','Other'];
+const CATS=['PPE','Housekeeping','Chemical handling','Machine guarding','Electrical','Hot surfaces / steam','Material handling / forklift','Fire safety','Ergonomics','LOTO / isolation','Working at height','Other'];
+const ic={act:'<path d="M9 11V5a1.5 1.5 0 013 0v5m0-1V4a1.5 1.5 0 013 0v6m0-3a1.5 1.5 0 013 0v7a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L3.5 13a1.6 1.6 0 012.6-1.9L9 14"/>',cond:'<path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/>',safe:'<path d="M5 12l5 5L20 7"/>'};
+const TYPES=[['Unsafe act','act'],['Unsafe condition','cond'],['Safe practice (positive)','safe']];
+const $=i=>document.getElementById(i);
+const st={type:'',risk:'',cats:[]};
+let step=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('dept').insertAdjacentHTML('beforeend',DEPTS.map(d=>`<option>${d}</option>`).join(''));
+$('types').innerHTML=TYPES.map(([t,k])=>`<button type="button" class="tile" data-v="${t}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>${t}</button>`).join('');
+$('cats').innerHTML=CATS.map(c=>`<button type="button" class="chip" data-v="${c}" aria-pressed="false">${c}</button>`).join('');
+$('risks').innerHTML=['High','Medium','Low'].map(r=>`<button type="button" class="tile" data-v="${r}" aria-pressed="false">${r}</button>`).join('');
+
+const now=new Date(),pad=n=>String(n).padStart(2,'0');
+const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+$('adate').value=today;
+$('monthChip').textContent=now.toLocaleString('en-GB',{month:'long',year:'numeric'})+' MSA';
+
+try{const m=JSON.parse(localStorage.getItem('msaMe')||'{}');['name','emp','dept'].forEach(k=>{if(m[k])$(k).value=m[k]})}catch(e){}
+
+function pick(box,key,multi){
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+  if(multi){const i=st[key].indexOf(v);i<0?st[key].push(v):st[key].splice(i,1);b.setAttribute('aria-pressed',i<0)}
+  else{st[key]=v;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  snap()});
+}
+pick($('types'),'type');pick($('risks'),'risk');pick($('cats'),'cats',true);
+
+function check(s){
+ const miss=[];
+ if(s===0){if(!$('name').value.trim())miss.push('full name');if(!$('emp').value.trim())miss.push('employee ID');if(!$('dept').value)miss.push('department');if(!$('adate').value)miss.push('audit date')}
+ if(s===1){if(!$('area').value.trim())miss.push('area');if(!st.type)miss.push('observation type');if(!st.cats.length)miss.push('category');if(!$('desc').value.trim())miss.push('description');if(!st.risk)miss.push('risk level')}
+ const e=$('e'+s);if(e)e.textContent=miss.length?'Please add: '+miss.join(', ')+'.':'';
+ return !miss.length;
+}
+
+function url(){
+ const p=new URLSearchParams({usp:'pp_url'});
+ const add=(k,v)=>{if(v)p.append('entry.'+E[k],v)};
+ add('name',$('name').value.trim());add('emp',$('emp').value.trim());add('dept',$('dept').value);add('adate',$('adate').value);
+ add('area',$('area').value.trim());st.cats.forEach(c=>add('cat',c));add('type',st.type);add('desc',$('desc').value.trim());add('risk',st.risk);
+ add('imm',$('imm').value.trim());add('corr',$('corr').value.trim());add('owner',$('owner').value.trim());add('tdate',$('tdate').value);
+ return FORM+'?'+p.toString();
+}
+
+function review(){
+ const rows=[['Name',$('name').value],['Employee ID',$('emp').value],['Department',$('dept').value],['Audit date',$('adate').value],['Area',$('area').value],['Type',st.type],['Category',st.cats.join(', ')],['Observation',$('desc').value],['Risk',st.risk],['Immediate action',$('imm').value||'None'],['Corrective action',$('corr').value||'None'],['Owner',$('owner').value||'None'],['Target date',$('tdate').value||'None']];
+ $('rev').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('go').href=url();
+}
+
+function show(){
+ document.querySelectorAll('fieldset').forEach(f=>f.classList.toggle('hide',+f.dataset.step!==step));
+ [...$('steps').children].forEach((s,i)=>{s.className=i===step?'on':i<step?'done':''});
+ $('back').style.visibility=step?'visible':'hidden';
+ $('next').classList.toggle('hide',step===3);$('go').classList.toggle('hide',step!==3);
+ if(step===3)review();
+ snap();
+}
+$('next').addEventListener('click',()=>{if(!check(step))return;if(step===0){try{localStorage.setItem('msaMe',JSON.stringify({name:$('name').value,emp:$('emp').value,dept:$('dept').value}))}catch(e){}}step++;show();$('f').scrollIntoView({behavior:'smooth',block:'start'})});
+$('back').addEventListener('click',()=>{step=Math.max(0,step-1);show()});
+$('go').addEventListener('click',()=>{setTimeout(()=>{['area','desc','imm','corr','owner','tdate'].forEach(i=>$(i).value='');st.type='';st.risk='';st.cats=[];document.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));$('adate').value=today;step=0;show()},800)});
+document.addEventListener('input',e=>{const s=+(e.target.closest('fieldset')?.dataset.step);if(!isNaN(s)&&$('e'+s)?.textContent)check(s);snap()});
+
+function snap(){window.claude?.hot?.snapshot?.(()=>({step,st,v:Object.fromEntries(['name','emp','dept','adate','area','desc','imm','corr','owner','tdate'].map(i=>[i,$(i).value]))}))}
+function start(d){
+ if(d&&d.v){Object.entries(d.v).forEach(([k,v])=>{if($(k))$(k).value=v});
+  if(d.st){Object.assign(st,d.st);document.querySelectorAll('#types button,#risks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.type||b.dataset.v===st.risk));document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',st.cats.includes(b.dataset.v)))}
+  step=d.step|0}
+ show();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
