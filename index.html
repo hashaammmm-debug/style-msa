@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Style Textile MSA</title>
-<meta name="claude:search" content="A three-step Management Safety Audit filing page for shop-floor executives. The person picks observation type, risk and category on large tap cards, reviews the audit, then opens the official form already filled in to submit. Dark blue header with magenta highlights, works on phones.">
+<meta name="claude:search" content="A three-step Management Safety Audit filing page for shop-floor executives. The person picks observation type, risk and category on large tap cards, reviews the audit, then submits it straight to the safety records and sees a confirmation. Dark blue header with magenta highlights, works on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap">
 <style>
@@ -39,7 +39,7 @@ header p{margin:10px 0 0;max-width:56ch;opacity:.85}
    <div class="month" id="monthChip">This month's MSA</div>
   </div>
   <h1>File your Management Safety Audit</h1>
-  <p>One audit a month, about 3 minutes. Fill it here, review it, then press Submit on the Google page that opens already filled in.</p>
+  <p>One audit a month, about 3 minutes. Fill it in, check it, press Submit. It goes straight into the MSA records.</p>
  </div>
 </header>
 
@@ -78,7 +78,10 @@ textarea{min-height:96px;resize:vertical}
 .rev{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;font-size:15px}
 .rev dt{color:var(--mute)}.rev dd{margin:0;overflow-wrap:anywhere}
 .note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:18px}
-.note ol{margin:6px 0 0;padding-inline-start:20px}
+.done{text-align:center;padding:24px 8px}
+.done h2{font-size:30px;margin:14px 0 8px}
+.done p{color:var(--mute);margin:0 0 22px}
+.btn:disabled{opacity:.6;cursor:wait}
 </style>
 <main>
  <div class="wrap">
@@ -89,6 +92,7 @@ textarea{min-height:96px;resize:vertical}
     <div class="grid">
      <div class="f"><label class="req" for="name">Full name</label><input id="name" autocomplete="name"></div>
      <div class="f"><label class="req" for="emp">Employee ID</label><input id="emp" inputmode="numeric"></div>
+     <div class="f"><label class="req" for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></div>
      <div class="f"><label class="req" for="dept">Department</label><select id="dept"><option value="">Choose</option></select></div>
      <div class="f"><label class="req" for="adate">Audit date</label><input id="adate" type="date"></div>
     </div>
@@ -116,16 +120,22 @@ textarea{min-height:96px;resize:vertical}
    <fieldset data-step="3" class="hide">
     <h2 style="font-size:24px;margin-bottom:14px">Check your audit</h2>
     <dl class="rev" id="rev"></dl>
-    <div class="note"><b>Last step, on the Google page that opens:</b>
-     <ol><li>Sign in with your Google account if asked.</li><li>Add a photo if you have one (optional).</li><li>Scroll down and press <b>Submit</b>. It is not filed until you do.</li></ol>
+    <div class="err" id="e3" aria-live="polite"></div>
+   </fieldset>
+
+   <fieldset data-step="4" class="hide">
+    <div class="done">
+     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+     <h2>MSA submitted</h2>
+     <p id="doneMsg">Your audit has been filed. Thank you for keeping the floor safe.</p>
+     <button type="button" class="btn main" id="again">File another MSA</button>
     </div>
    </fieldset>
 
    <div class="nav">
     <button type="button" class="btn" id="back">Back</button>
     <button type="button" class="btn main" id="next">Next</button>
-    <a class="btn go hide" id="go" target="_blank" rel="noopener">Open form and submit
-     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <button type="button" class="btn go hide" id="go">Submit MSA</button>
    </div>
   </form>
  </div>
@@ -154,7 +164,7 @@ const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}
 $('adate').value=today;
 $('monthChip').textContent=now.toLocaleString('en-GB',{month:'long',year:'numeric'})+' MSA';
 
-try{const m=JSON.parse(localStorage.getItem('msaMe')||'{}');['name','emp','dept'].forEach(k=>{if(m[k])$(k).value=m[k]})}catch(e){}
+try{const m=JSON.parse(localStorage.getItem('msaMe')||'{}');['name','emp','email','dept'].forEach(k=>{if(m[k])$(k).value=m[k]})}catch(e){}
 
 function pick(box,key,multi){
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
@@ -166,41 +176,55 @@ pick($('types'),'type');pick($('risks'),'risk');pick($('cats'),'cats',true);
 
 function check(s){
  const miss=[];
- if(s===0){if(!$('name').value.trim())miss.push('full name');if(!$('emp').value.trim())miss.push('employee ID');if(!$('dept').value)miss.push('department');if(!$('adate').value)miss.push('audit date')}
+ if(s===0){if(!$('name').value.trim())miss.push('full name');if(!$('emp').value.trim())miss.push('employee ID');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()))miss.push('a valid email');if(!$('dept').value)miss.push('department');if(!$('adate').value)miss.push('audit date')}
  if(s===1){if(!$('area').value.trim())miss.push('area');if(!st.type)miss.push('observation type');if(!st.cats.length)miss.push('category');if(!$('desc').value.trim())miss.push('description');if(!st.risk)miss.push('risk level')}
  const e=$('e'+s);if(e)e.textContent=miss.length?'Please add: '+miss.join(', ')+'.':'';
  return !miss.length;
 }
 
-function url(){
- const p=new URLSearchParams({usp:'pp_url'});
+function body(){
+ const p=new URLSearchParams();
  const add=(k,v)=>{if(v)p.append('entry.'+E[k],v)};
- add('name',$('name').value.trim());add('emp',$('emp').value.trim());add('dept',$('dept').value);add('adate',$('adate').value);
+ const date=(k,v)=>{if(!v)return;const [y,m,d]=v.split('-');p.append('entry.'+E[k]+'_year',y);p.append('entry.'+E[k]+'_month',String(+m));p.append('entry.'+E[k]+'_day',String(+d))};
+ p.append('emailAddress',$('email').value.trim());
+ add('name',$('name').value.trim());add('emp',$('emp').value.trim());add('dept',$('dept').value);date('adate',$('adate').value);
  add('area',$('area').value.trim());st.cats.forEach(c=>add('cat',c));add('type',st.type);add('desc',$('desc').value.trim());add('risk',st.risk);
- add('imm',$('imm').value.trim());add('corr',$('corr').value.trim());add('owner',$('owner').value.trim());add('tdate',$('tdate').value);
- return FORM+'?'+p.toString();
+ add('imm',$('imm').value.trim());add('corr',$('corr').value.trim());add('owner',$('owner').value.trim());date('tdate',$('tdate').value);
+ return p;
+}
+async function submit(){
+ const b=$('go');b.disabled=true;b.textContent='Submitting...';$('e3').textContent='';
+ try{
+  await fetch(FORM.replace('viewform','formResponse'),{method:'POST',mode:'no-cors',body:body()});
+  const t=new Date();
+  $('doneMsg').textContent=`Filed for ${$('name').value.trim()} (ID ${$('emp').value.trim()}) on ${t.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}. Thank you for keeping the floor safe.`;
+  ['area','desc','imm','corr','owner','tdate'].forEach(i=>$(i).value='');st.type='';st.risk='';st.cats=[];
+  document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));$('adate').value=today;
+  step=4;show();
+ }catch(e){$('e3').textContent='Could not submit. Check your internet connection and press Submit again.'}
+ b.disabled=false;b.textContent='Submit MSA';
 }
 
 function review(){
- const rows=[['Name',$('name').value],['Employee ID',$('emp').value],['Department',$('dept').value],['Audit date',$('adate').value],['Area',$('area').value],['Type',st.type],['Category',st.cats.join(', ')],['Observation',$('desc').value],['Risk',st.risk],['Immediate action',$('imm').value||'None'],['Corrective action',$('corr').value||'None'],['Owner',$('owner').value||'None'],['Target date',$('tdate').value||'None']];
+ const rows=[['Name',$('name').value],['Employee ID',$('emp').value],['Email',$('email').value],['Department',$('dept').value],['Audit date',$('adate').value],['Area',$('area').value],['Type',st.type],['Category',st.cats.join(', ')],['Observation',$('desc').value],['Risk',st.risk],['Immediate action',$('imm').value||'None'],['Corrective action',$('corr').value||'None'],['Owner',$('owner').value||'None'],['Target date',$('tdate').value||'None']];
  $('rev').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
- $('go').href=url();
 }
 
 function show(){
  document.querySelectorAll('fieldset').forEach(f=>f.classList.toggle('hide',+f.dataset.step!==step));
  [...$('steps').children].forEach((s,i)=>{s.className=i===step?'on':i<step?'done':''});
- $('back').style.visibility=step?'visible':'hidden';
- $('next').classList.toggle('hide',step===3);$('go').classList.toggle('hide',step!==3);
+ $('back').style.visibility=step&&step<4?'visible':'hidden';
+ $('next').classList.toggle('hide',step>=3);$('go').classList.toggle('hide',step!==3);
  if(step===3)review();
  snap();
 }
-$('next').addEventListener('click',()=>{if(!check(step))return;if(step===0){try{localStorage.setItem('msaMe',JSON.stringify({name:$('name').value,emp:$('emp').value,dept:$('dept').value}))}catch(e){}}step++;show();$('f').scrollIntoView({behavior:'smooth',block:'start'})});
+$('next').addEventListener('click',()=>{if(!check(step))return;if(step===0){try{localStorage.setItem('msaMe',JSON.stringify({name:$('name').value,emp:$('emp').value,email:$('email').value,dept:$('dept').value}))}catch(e){}}step++;show();$('f').scrollIntoView({behavior:'smooth',block:'start'})});
 $('back').addEventListener('click',()=>{step=Math.max(0,step-1);show()});
-$('go').addEventListener('click',()=>{setTimeout(()=>{['area','desc','imm','corr','owner','tdate'].forEach(i=>$(i).value='');st.type='';st.risk='';st.cats=[];document.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));$('adate').value=today;step=0;show()},800)});
+$('go').addEventListener('click',submit);
+$('again').addEventListener('click',()=>{step=0;show()});
 document.addEventListener('input',e=>{const s=+(e.target.closest('fieldset')?.dataset.step);if(!isNaN(s)&&$('e'+s)?.textContent)check(s);snap()});
 
-function snap(){window.claude?.hot?.snapshot?.(()=>({step,st,v:Object.fromEntries(['name','emp','dept','adate','area','desc','imm','corr','owner','tdate'].map(i=>[i,$(i).value]))}))}
+function snap(){window.claude?.hot?.snapshot?.(()=>({step,st,v:Object.fromEntries(['name','emp','email','dept','adate','area','desc','imm','corr','owner','tdate'].map(i=>[i,$(i).value]))}))}
 function start(d){
  if(d&&d.v){Object.entries(d.v).forEach(([k,v])=>{if($(k))$(k).value=v});
   if(d.st){Object.assign(st,d.st);document.querySelectorAll('#types button,#risks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.type||b.dataset.v===st.risk));document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',st.cats.includes(b.dataset.v)))}
